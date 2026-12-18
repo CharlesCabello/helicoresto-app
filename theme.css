@@ -43,3 +43,33 @@ body[data-tab="4"] main>:not(#about){display:none!important}
 #about .contact,#about .site{font:13px/1.85 system-ui}
 #about .contact{margin-top:14px}
 #about #status{font:13px/1.5 system-ui;color:#78581b}
+body[data-tab="0"] section{background:#0b192c;border-block:1px solid #cfad6a}
+body[data-tab="0"] section button{color:#fffaf0;font:clamp(12px,3.85vw,15px) Didot}
+body[data-tab="0"] section svg{color:#ebc87f}
+body[data-tab="0"] section button+button:before{background:#c9a76380;height:65%;top:17%}
+#pitch{display:none}
+body[data-tab="0"] #pitch{display:block;width:100%;border:1px solid #cfad6a;background:#fffaf0;border-radius:8px;padding:14px 8px;color:#0b192c;font:21px Didot}
+#pitch span{display:block;margin-top:5px;color:#795216;font:600 13px system-ui}
+#pitch small{margin-bottom:0}
+#about #pro{padding:18px 0}
+#pro .eyebrow{font:600 10px system-ui;text-transform:uppercase;letter-spacing:2px;color:#825d1d;margin-bottom:12px}
+#about #pro h2{font-size:clamp(21px,6.1vw,30px)}
+#plans{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#about #plans button{background:#fffaf0;color:#101e31;border:1px solid #c9ab72;margin:0;padding:13px 2px;font:12px system-ui}
+#plans b{display:block;font:20px Didot;margin-bottom:6px}
+#plans strong{font:600 16px system-ui}
+#plans small{color:inherit;margin:4px 0 0}
+#about #plans button[aria-pressed=true]{background:#0b192c;color:white}
+#plans [aria-pressed=true] b{color:#ebc87f}
+#plans [aria-pressed=true] b:before{content:'✓ ';font:14px system-ui}
+#benefits{font:14px/1.5 system-ui;margin:16px 0 10px}
+#pro .terms{font:12px/1.5 system-ui;color:#625744}
+#about #ask,#about #request button[type=submit]{background:#e2bf79;color:#0b192c;font-weight:600}
+#pro .phone{font:600 14px system-ui;display:block;padding:5px 0}
+#request{scroll-margin:20px;text-align:left;margin:16px 0;padding:14px;background:#fffdf9;border:1px solid #d5bd8a;border-radius:8px}
+#request h3{margin:0;font:23px Didot}
+#request label{display:block;font:500 13px system-ui;margin:12px 0}
+#request input,#request select,#request textarea{display:block;border-radius:5px;width:100%;margin:4px 0;font:16px system-ui}
+#summary{font:600 14px/1.45 system-ui}
+#about #sharePro{background:none;color:#795216;padding:8px;border:1px solid #cfad6a}
+#pitch span{font-size:16px}#pro .contact a:last-child{font-variant-emoji:text}

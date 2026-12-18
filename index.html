@@ -710,7 +710,7 @@ body[data-tab="0"] h2{font:32px Didot;text-align:center;letter-spacing:-1px;marg
 
 
 
-</style><link rel="stylesheet" href="theme.css"><main><header><img class="official-logo" src="HelicoResto-Blanc.svg" alt="HelicoResto – Hélisurfaces gastronomiques"></header><div id="showcase" hidden aria-label="Diaporama des établissements"></div><div id="intro"><strong>Le voyage commence ici.</strong><span>Des adresses singulières, accessibles en hélicoptère.</span></div><div id=top></div><input type=search placeholder="Rechercher une adresse" aria-label="Recherche" autocomplete=off><section></section><button id="pitch" onclick="go(4)">Référencer mon établissement<span>Dès 39,90 € HT/mois　→</span><small>478,80 € HT par an · paiement annuel</small></button><div id=actions><button id=near></button><button id=time></button><button id=route></button></div>
+</style><link rel="stylesheet" href="theme.css"><main><header><img class="official-logo" src="HelicoResto-Blanc.svg" alt="HelicoResto – Hélisurfaces gastronomiques"></header><div id="showcase" hidden aria-label="Diaporama des établissements"></div><div id="intro"><strong>Le voyage commence ici.</strong><span>Des adresses singulières, accessibles en hélicoptère.</span></div><div id=top></div><input type=search placeholder="Rechercher une adresse" aria-label="Recherche" autocomplete=off><section></section><button id="pitch" onclick="go(4)"><b>Exclusivité 2027</b>Référencer mon établissement<span>Dès 39,90 € HT/mois　→</span></button><div id=actions><button id=near></button><button id=time></button><button id=route></button></div>
 <form id=plan hidden><datalist id=towns></datalist><label>Départ<input id=start required list=towns placeholder="Ville ou code postal"></label><div id=places><label>Destination<input id=end required list=towns placeholder="Ville ou code postal"></label><label>Écart maximal du trajet<select id=width><option value=10>10 km</option><option value=20 selected>20 km</option><option value=40>40 km</option></select></label></div><div id=flight><label>Temps de vol<select id=mins><option value=15>15 min</option><option value=30 selected>30 min</option><option value=45>45 min</option><option value=60>60 min</option></select></label><label>Vitesse (kt)<input type=number min=1 max=300 value=110 inputmode=numeric required id=speed></label></div><button class=on>Afficher les adresses</button><small>Estimation touristique en ligne droite, hors vent, relief et restrictions. Ne pas utiliser pour naviguer.</small></form>
 <div id=tools><button id=swap></button><button id=reset>Effacer ×</button></div><div id=hint>Essayez « hôtel 13 », « Figari » ou « golf Provence ».</div>
 <small id=notice></small><div id=out></div><div id="about" hidden>
@@ -720,26 +720,22 @@ body[data-tab="0"] h2{font:32px Didot;text-align:center;letter-spacing:-1px;marg
 <h2>Accueillez les pilotes<br>de passage dans votre région</h2>
 <p>Votre établissement est accessible en hélicoptère ? Présentez votre adresse aux pilotes qui préparent leur prochaine escale.</p>
 <div id="plans" role="group" aria-label="Choisir une offre">
-<button type="button" aria-pressed="true" onclick="choosePlan(0)"><b>Essentielle</b><strong>39,90 €</strong> HT/mois<small>478,80 € HT/an</small></button>
-<button type="button" aria-pressed="false" onclick="choosePlan(1)"><b>Premium</b><strong>59,90 €</strong> HT/mois<small>718,80 € HT/an</small></button>
+<button type="button" aria-pressed="true" onclick="choosePlan(0)"><b>Essentielle</b><strong>39,90 €</strong> HT/mois</button>
+<button type="button" aria-pressed="false" onclick="choosePlan(1)"><b>Premium</b><strong>59,90 €</strong> HT/mois</button>
 </div>
 <div id="benefits" aria-live="polite"></div>
 <div class="terms">Paiement annuel en une fois. Reconduction tacite chaque année. La demande de contact est sans engagement.</div>
 <button id="ask" aria-expanded="false" onclick="openRequest()">Demander mon référencement</button>
 <a class="phone" href="tel:+33615541438">Appeler Fannie au 06 15 54 14 38</a>
-<form id="request" hidden>
-<h3>Votre demande à Fannie</h3>
+<form id="request" method="post" action="/.netlify/functions/demande" hidden>
+<h3>Votre demande à Fannie</h3><div id="summary" aria-live="polite"></div><input name="formule" type="hidden"><input name="trap" hidden tabindex="-1" autocomplete="off">
 <label>Établissement<input required name="venue" autocomplete="organization" maxlength="85"></label>
 <label>Commune<input required name="town" autocomplete="address-level2" maxlength="65"></label>
 <label>Votre nom<input required name="person" autocomplete="name" maxlength="65"></label>
-<label>Téléphone de rappel<input required name="tel" type="tel" autocomplete="tel" minlength="8" maxlength="24"></label>
+<label>Votre e-mail<input name="email" type="email" required autocomplete="email" maxlength="150"></label><label>Téléphone de rappel<input required name="tel" type="tel" autocomplete="tel" minlength="8" maxlength="24"></label>
 <label>Accès en hélicoptère<select required name="landing"><option value="">Choisir un accès</option><option>Sur place</option><option>À proximité</option><option>À étudier avec Fannie</option></select></label>
 <label>Votre souhait<select required name="intent"><option value="">Choisir votre demande</option><option>Recevoir le contrat pour cette offre</option><option>Être rappelé avant de choisir</option></select></label>
-<div id="summary"></div>
-<button type="submit">Préparer l’e-mail à Fannie</button>
-<small>Votre messagerie s’ouvrira. Vérifiez le message puis touchez « Envoyer » pour transmettre votre demande.</small>
-<div id="fallback" hidden><label>Message à copier si nécessaire<textarea readonly rows="6"></textarea></label><button type="button" id="copy">Copier le message</button></div>
-</form>
+<small>Votre demande sera adressée à Fannie Gortazar, avec copie à contact@helicoresto.com.</small><button type="submit">Envoyer ma demande</button><div id="feedback" role="status"></div></form>
 <div class="contact">Fannie Gortazar · <a id="emailPro" href="mailto:fannie@helicoresto.com">fannie@helicoresto.com</a><br><a target="_blank" rel="noopener" href="https://www.helicoresto.com/ajouter-votre-etablissement/">Consulter le détail des offres ↗</a></div>
 <button id="sharePro" hidden>Partager les offres</button>
 </div>
@@ -901,38 +897,51 @@ const base='https://www.helicoresto.com/wp-json/wp/v2/posts?per_page=100&_fields
 async function load(fields){let all=[];for(let i=1;i<=100;i++){let res=await fetch(base+fields+(i>1?'&page='+i:''),{cache:'no-store',signal:AbortSignal.timeout(45000)});if(!res.ok)throw Error();let a=await res.json();if(!Array.isArray(a))throw Error();all.push(...a);if(i>=Number(res.headers.get('X-WP-TotalPages')||1))return all}throw Error()}
 async function sync(force=false){if(busy)return;busy=true;$('#refresh').disabled=true;let s=$('#status');s.textContent='Vérification du catalogue…';try{let idx=await load('id,link,modified,class_list,title'),sig=JSON.stringify(idx.map(p=>[p.id,p.modified,p.link,p.class_list]));if(force||sig!==stamp){let next=parse(await load('id,title,link,class_list,content,modified,aioseo_head_json'));if(!next.length)throw Error();rows=next;stamp=sig;try{localStorage.hrData2=JSON.stringify({rows,stamp})}catch{}draw();if(D.open)detail(active)}s.textContent=rows.length+' fiches · Site vérifié le '+new Date().toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}catch(e){console.warn(e);s.textContent='Hors connexion au site · '+rows.length+' fiches enregistrées'}finally{busy=false;$('#refresh').disabled=false}}
 const offers=[
- ['Essentielle','39,90','478,80','Une fiche avec photos illimitées, vidéo, lien vers votre site et formulaire de contact pour recevoir les demandes des pilotes.'],
- ['Premium','59,90','718,80','Toute l’offre Essentielle, avec mise en avant sur l’accueil et dans les coups de cœur, statistiques de consultation, newsletter et assistance 24 h/24.']
+ ['Essentielle','39,90','Une fiche avec photos illimitées, vidéo, lien vers votre site et formulaire de contact pour recevoir les demandes des pilotes.'],
+ ['Premium','59,90','Toute l’offre Essentielle, avec mise en avant sur l’accueil et dans les coups de cœur, statistiques de consultation, newsletter et assistance 24 h/24.']
 ]
 let proIndex=0
 const formPro=$('#request')
 function choosePlan(i){
  proIndex=i
- const [name,price,total,copy]=offers[i]
+ const [name,price,copy]=offers[i]
  document.querySelectorAll('#plans button').forEach((el,j)=>el.setAttribute('aria-pressed',j===i))
  $('#benefits').textContent=copy
- $('#summary').textContent=name+' · '+total+' € HT par an, soit '+price+' € HT/mois.'
- $('#fallback').hidden=true
- $('#emailPro').href='mailto:fannie@helicoresto.com?subject='+encodeURIComponent('Référencement 2027 – '+name)+'&body='+encodeURIComponent('Bonjour Fannie,\nJe souhaite en savoir plus sur l’offre '+name+' à '+total+' € HT par an.\nÉtablissement et commune : \nTéléphone : ')
+ $('#summary').textContent='Formule '+name+' · '+price+' € HT/mois'
+ formPro.elements.formule.value=name
+ clearFeedback()
 }
-choosePlan(0)
 function openRequest(){
  formPro.hidden=!formPro.hidden
  $('#ask').setAttribute('aria-expanded',!formPro.hidden)
  $('#ask').textContent=formPro.hidden?'Demander mon référencement':'Fermer la demande'
  if(!formPro.hidden)formPro.scrollIntoView({block:'start'})
 }
-formPro.addEventListener('input',()=>{$('#fallback').hidden=true})
-formPro.onsubmit=e=>{
+let uid
+const feedback=$('#feedback')
+function clearFeedback(){feedback.textContent='';uid=null}
+formPro.addEventListener('input',clearFeedback)
+formPro.onsubmit=async e=>{
  e.preventDefault()
- const [name,price,total]=offers[proIndex],v=Object.fromEntries(new FormData(formPro))
- const body=['Bonjour Fannie,','', 'Je souhaite vous contacter pour le référencement de '+v.venue+' à '+v.town+'.','Offre '+name+' 2027 • '+total+' € HT par an ('+price+' € HT/mois), paiement annuel et reconduction tacite.', 'Ma demande : '+v.intent+'.','Accès en hélicoptère : '+v.landing+'.','',v.person,v.tel].join('\n')
- $('#fallback').hidden=false
- $('#fallback textarea').value=body
- $('#copy').textContent='Copier le message'
- location.href='mailto:fannie@helicoresto.com?subject='+encodeURIComponent('HelicoResto • '+name+' • '+v.venue)+'&body='+encodeURIComponent(body)
+ const button=formPro.querySelector('[type=submit]')
+ if(button.disabled)return
+ const data=Object.fromEntries(new FormData(formPro))
+ if(data.tel.replace(/\D/g,'').length<8){feedback.textContent='Vérifiez votre numéro de téléphone.';return}
+ const buttons=document.querySelectorAll('#plans button,#ask,#request input,#request select,#request button')
+ buttons.forEach(x=>x.disabled=true)
+ feedback.textContent='Envoi en cours…'
+ try{
+  uid=uid||crypto.randomUUID()
+  const res=await fetch('/.netlify/functions/demande',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,uid}),signal:AbortSignal.timeout(16000)})
+  if(!res.ok||!(await res.json()).ok)throw Error()
+  formPro.reset()
+  choosePlan(proIndex)
+  feedback.textContent='Merci, votre demande a été envoyée à Fannie avec copie à HelicoResto.'
+ }catch{
+  feedback.textContent='Envoi non confirmé. Réessayez ou contactez Fannie au 06 15 54 14 38.'
+ }finally{buttons.forEach(x=>x.disabled=false);feedback.scrollIntoView({block:'nearest'})}
 }
-$('#copy').onclick=async()=>{const t=$('#fallback textarea');try{await navigator.clipboard.writeText(t.value);$('#copy').textContent='Message copié'}catch{t.focus();t.select();$('#copy').textContent='Sélectionnez « Copier »'}}
+choosePlan(0)
 if(location.protocol==='https:'){
  const link=new URL(location.href);link.hash='pro'
  const share=$('#sharePro');share.hidden=false

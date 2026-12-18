@@ -716,21 +716,18 @@ body[data-tab="0"] h2{font:32px Didot;text-align:center;letter-spacing:-1px;marg
 <small id=notice></small><div id=out></div><div id="about" hidden>
 <img src="HelicoResto.svg" alt="HelicoResto" width="157">
 <div id="pro" class="block">
-<div class="eyebrow">Référencement 2027</div>
-<h2>Accueillez les pilotes<br>de passage dans votre région</h2>
-<p>Votre établissement est accessible en hélicoptère ? Présentez votre adresse aux pilotes qui préparent leur prochaine escale.</p>
-<a class="callFannie" href="tel:+33615541438" aria-label="Appeler Fannie Gortazar au 06 15 54 14 38">
+<h2>Référencement 2027</h2><a class="callFannie" href="tel:+33615541438" aria-label="Appeler Fannie Gortazar au 06 15 54 14 38">
 <img src="fannie.jpg" alt="Fannie Gortazar" width="82" height="82">
-<span><b>Fannie Gortazar</b><em>Votre contact référencement</em><strong><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 2-3 2C10 20 4 14 3 6Q3 3 5 3Z"/></svg>06 15 54 14 38</strong></span></a><div id="plans" role="group" aria-label="Choisir une offre">
+<span><b>Fannie Gortazar</b><em>Appeler directement</em><strong><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 2-3 2C10 20 4 14 3 6Q3 3 5 3Z"/></svg>06 15 54 14 38</strong></span></a><div id="plans" role="group" aria-label="Choisir une offre">
 <button type="button" aria-pressed="true" onclick="choosePlan(0)"><b>Essentielle</b><strong>39,90 €</strong> HT/mois</button>
 <button type="button" aria-pressed="false" onclick="choosePlan(1)"><b>Premium</b><strong>59,90 €</strong> HT/mois</button>
 </div>
 <div id="benefits" aria-live="polite"></div>
-<div class="terms">Paiement annuel en une fois. Reconduction tacite chaque année. La demande de contact est sans engagement.</div>
-<button id="ask" aria-expanded="false" onclick="openRequest()">Demander mon référencement</button>
+<div class="terms">Paiement annuel · Reconduction tacite</div>
+<button id="ask" aria-expanded="false" onclick="openRequest()">Demander un référencement</button>
 
 <form id="request" method="post" action="/.netlify/functions/demande" hidden>
-<h3>Votre demande à Fannie</h3><div id="summary" aria-live="polite"></div><input name="formule" type="hidden"><input name="trap" hidden tabindex="-1" autocomplete="off">
+<h3>Demande sans engagement</h3><div id="summary" aria-live="polite"></div><input name="formule" type="hidden"><input name="trap" hidden tabindex="-1" autocomplete="off">
 <label>Établissement<input required name="venue" autocomplete="organization" maxlength="85"></label>
 <label>Commune<input required name="town" autocomplete="address-level2" maxlength="65"></label>
 <label>Votre nom<input required name="person" autocomplete="name" maxlength="65"></label>
@@ -738,16 +735,13 @@ body[data-tab="0"] h2{font:32px Didot;text-align:center;letter-spacing:-1px;marg
 <label>Accès en hélicoptère<select required name="landing"><option value="">Choisir un accès</option><option>Sur place</option><option>À proximité</option><option>À étudier avec Fannie</option></select></label>
 <label>Votre souhait<select required name="intent"><option value="">Choisir votre demande</option><option>Recevoir le contrat pour cette offre</option><option>Être rappelé avant de choisir</option></select></label>
 <button type="submit">Envoyer ma demande</button><div id="feedback" role="status"></div></form>
-<div class="contact">Fannie Gortazar · <a id="emailPro" href="mailto:fannie@helicoresto.com">fannie@helicoresto.com</a><br><a target="_blank" rel="noopener" href="https://www.helicoresto.com/ajouter-votre-etablissement/">Consulter le détail des offres ↗</a></div>
-<button id="sharePro" hidden>Partager les offres</button>
+<div class="contact"><a id="emailPro" href="mailto:fannie@helicoresto.com">Écrire à Fannie</a><a target="_blank" rel="noopener" href="https://www.helicoresto.com/ajouter-votre-etablissement/">Détail des offres</a><button id="sharePro" hidden>Partager</button></div>
 </div>
-<div class="block">
-<h2>Mise à jour du guide</h2>
-<p>Le catalogue est vérifié à l’ouverture, puis chaque minute tant que l’application est visible.</p>
+<details class="updates"><summary>Mise à jour du guide</summary>
 <small id="status" role="status">Catalogue enregistré</small>
 <button id="refresh">Actualiser maintenant</button>
 <a class="site" href="https://www.helicoresto.com/" target="_blank" rel="noopener">www.helicoresto.com ↗</a>
-</div></div></main><nav></nav><dialog></dialog>
+</details></div></main><nav></nav><dialog></dialog>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -874,7 +868,7 @@ function detail(i){
 }
 
 function dist(r){if(!me||!r.pos)return Infinity;let [a,b]=r.pos,[y,x]=me,t=Math.PI/180;return 12742*Math.asin(Math.sqrt(Math.sin((a-y)*t/2)**2+Math.cos(a*t)*Math.cos(y*t)*Math.sin((b-x)*t/2)**2))}
-function go(i){if(location.hash==='#pro'&&i!==4)history.replaceState(null,'',location.pathname+location.search);if(tab===3)clearAll();tab=i;if(i===0||i===3)clearAll();draw();scrollTo(0,0);if(i===1&&!mode)Q.focus()}
+function go(i){if(location.hash==='#pro'&&i!==4)history.replaceState(null,'',location.pathname+location.search);if(tab===3)clearAll();tab=i;if(i===0||i===3)clearAll();draw();scrollTo(0,0);}
 function clearAll(){mode='';plan=null;planning++;cat='';Q.value='';me=null;request++;$('#notice').textContent=''}
 const categoryPaths=["M3 18V8m18 10V8M3 15h18M5 8h14v7H5zM7 8V5h10v3M3 18v2m18-2v2", "M5 3v7c0 3 6 3 6 0V3M8 3v18M19 3c-4 3-4 9 0 9v9", "M12 3v16m0-16 8 4-8 4M8 17c-8 3-4 6 4 6s12-3 4-6", "M3 21V8h4V4h3v4h4V4h3v4h4v13H3m7 0v-6h4v6M5 11h2m10 0h2"];const paths=['M3 10L12 3 21 10V21H15V14H9V21H3Z','M17 17L22 22M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10','M2 5L9 2 15 5 22 2V19L15 22 9 19 2 22ZM9 2V19M15 5V22','M12 20.6C10.7 19.5 3 14.2 3 8.7 3 3.9 9 2.4 12 6.7 15 2.4 21 3.9 21 8.7 21 14.2 13.3 19.5 12 20.6Z','M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M12 11v6M12 7v.5']
 function draw(){
@@ -893,14 +887,14 @@ let stars=list.filter(r=>r.star)
 out.innerHTML=tab===0? (stars.length?'<h2>Nos coups de cœur</h2>'+stars.map(card).join(''):''):'<h2>'+(tab===3?'Adresses enregistrées':list.length+' adresse'+(list.length>1?'s':''))+'</h2>'+list.map(row).join('')}
 function filterType(i){cat=cat===types[i]?'':types[i];if(!tab){tab=1;scrollTo(0,0)}draw()}
 Q.onfocus=()=>{if(!tab){tab=1;draw()}};Q.oninput=()=>{if(!tab){tab=1;scrollTo(0,0)}draw()};Q.onkeydown=e=>{if(e.key==='Enter')Q.blur()}
-$('#reset').onclick=()=>{clearAll();draw();Q.focus()};$('#swap').onclick=()=>go(tab===2?1:2)
+$('#reset').onclick=()=>{clearAll();draw()};$('#swap').onclick=()=>go(tab===2?1:2)
 $('#near').onclick=()=>{mode='';plan=null;planning++;draw();let k=++request;if(me){me=null;$('#notice').textContent='';draw();return}let err=()=>{if(k===request)$('#notice').textContent='Position indisponible. Saisissez une ville ou un département.'};$('#notice').hidden=false;if(!navigator.geolocation)return err();$('#notice').hidden=false;$('#notice').textContent='Localisation en cours…';navigator.geolocation.getCurrentPosition(p=>{if(k!==request)return;me=[p.coords.latitude,p.coords.longitude];$('#notice').textContent='Distances à vol d’oiseau';if(!tab){tab=1;scrollTo(0,0)}draw()},err,{timeout:10000})}
 const base='https://www.helicoresto.com/wp-json/wp/v2/posts?per_page=100&_fields=';
 async function load(fields){let all=[];for(let i=1;i<=100;i++){let res=await fetch(base+fields+(i>1?'&page='+i:''),{cache:'no-store',signal:AbortSignal.timeout(45000)});if(!res.ok)throw Error();let a=await res.json();if(!Array.isArray(a))throw Error();all.push(...a);if(i>=Number(res.headers.get('X-WP-TotalPages')||1))return all}throw Error()}
 async function sync(force=false){if(busy)return;busy=true;$('#refresh').disabled=true;let s=$('#status');s.textContent='Vérification du catalogue…';try{let idx=await load('id,link,modified,class_list,title'),sig=JSON.stringify(idx.map(p=>[p.id,p.modified,p.link,p.class_list]));if(force||sig!==stamp){let next=parse(await load('id,title,link,class_list,content,modified,aioseo_head_json'));if(!next.length)throw Error();rows=next;stamp=sig;try{localStorage.hrData2=JSON.stringify({rows,stamp})}catch{}draw();if(D.open)detail(active)}s.textContent=rows.length+' fiches · Site vérifié le '+new Date().toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}catch(e){console.warn(e);s.textContent='Hors connexion au site · '+rows.length+' fiches enregistrées'}finally{busy=false;$('#refresh').disabled=false}}
 const offers=[
- ['Essentielle','39,90','Une fiche avec photos illimitées, vidéo, lien vers votre site et formulaire de contact pour recevoir les demandes des pilotes.'],
- ['Premium','59,90','Toute l’offre Essentielle, avec mise en avant sur l’accueil et dans les coups de cœur, statistiques de consultation, newsletter et assistance 24 h/24.']
+ ['Essentielle','39,90','Fiche, photos illimitées, vidéo, lien vers votre site et formulaire de contact.'],
+ ['Premium','59,90','Essentielle + visibilité en accueil et coups de cœur, statistiques, newsletter et assistance 24 h/24.']
 ]
 let proIndex=0
 const formPro=$('#request')
@@ -916,7 +910,7 @@ function choosePlan(i){
 function openRequest(){
  formPro.hidden=!formPro.hidden
  $('#ask').setAttribute('aria-expanded',!formPro.hidden)
- $('#ask').textContent=formPro.hidden?'Demander mon référencement':'Fermer la demande'
+ $('#ask').textContent=formPro.hidden?'Demander un référencement':'Fermer la demande'
  if(!formPro.hidden)formPro.scrollIntoView({block:'start'})
 }
 let uid

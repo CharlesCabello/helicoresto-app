@@ -86,3 +86,15 @@ body[data-tab="0"] #pitch{display:block;width:100%;border:1px solid #cfad6a;back
 .callFannie strong{display:flex;gap:7px;align-items:center;justify-content:center;font:650 clamp(16px,4.7vw,21px) system-ui;color:#0b192c;background:#ebc87f;border-radius:30px;padding:7px 12px}
 .callFannie svg{margin:0}
 #pro .callFannie:active{opacity:.85}
+
+#about{padding-top:calc(6px + env(safe-area-inset-top))}
+#about>img{width:128px;margin-bottom:18px}
+#about #pro{padding:16px 0}
+#about #pro h2{font-size:27px;margin-bottom:16px}
+#about #benefits{margin:13px 0 8px;text-wrap:balance}
+#about #pro .contact{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;gap:8px;margin:0;font:13px system-ui}
+#about #pro #sharePro{background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;border:0;width:auto;padding:0;margin:0;font:inherit}
+#about .updates{border-top:1px solid #d5bd8a;padding:0 10px}
+#about .updates summary{cursor:pointer;font:14px system-ui;padding:16px;color:#625744}
+#about .updates summary::marker{color:#987026}
+#about #ask{margin:12px 0 17px}

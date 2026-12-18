@@ -26,3 +26,20 @@ dialog#fiche{padding:0;border-radius:17px;width:min(94vw,480px);max-height:91dvh
 @media(max-height:600px){body[data-tab="0"] header .official-logo{width:122px}}
 #fiche a svg{display:inline;vertical-align:middle;margin:0 0 2px 3px}
 #fiche .dismiss{display:block;color:#705320;font:14px system-ui;margin:13px auto -12px;padding:12px 20px}
+
+#showcase{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
+nav{gap:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav button{white-space:nowrap;letter-spacing:0;font-size:clamp(10px,2.85vw,12px);padding-inline:0}
+body[data-tab="4"] main>:not(#about){display:none!important}
+#about{padding:calc(10px + env(safe-area-inset-top)) 6px 20px;text-align:center}
+#about img{display:block;margin:0 auto 28px}
+#about .block{border-top:1px solid #d5b36c;padding:23px 0}
+#about h2{font:clamp(24px,6.6vw,32px)/1.15 Didot,Georgia;letter-spacing:-.7px;margin:0 0 12px}
+#about p{font:14px/1.55 system-ui;margin:0 auto 17px;color:#444853;max-width:400px;text-wrap:pretty}
+#about a{color:inherit;text-underline-offset:3px}
+#about .cta,#about button{display:block;width:100%;padding:14px 5px;border-radius:5px;font:500 14px system-ui;text-decoration:none;background:#d5b36c;color:#151c26}
+#about button{background:#111e35;color:white;margin:14px 0}
+#about button:disabled{opacity:.6}
+#about .contact,#about .site{font:13px/1.85 system-ui}
+#about .contact{margin-top:14px}
+#about #status{font:13px/1.5 system-ui;color:#78581b}

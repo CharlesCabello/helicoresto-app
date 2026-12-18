@@ -1,0 +1,28 @@
+body[data-tab="0"] header .official-logo{width:clamp(148px,45vw,205px);filter:drop-shadow(0 1px 3px #0005)}
+#showcase .slide{background:linear-gradient(180deg,rgba(0,0,0,.91),rgba(12,12,12,.69) 11%,rgba(85,85,85,.34) 24%,rgba(211,211,211,.10) 34%,transparent 42%,#04101cb3 78%,#03101dda),var(--img) center/cover}
+body[data-tab="0"] section{margin:0 -15px 26px;padding:20px 4px;gap:0;grid-template-columns:1fr 1.24fr .85fr 1fr;background:linear-gradient(108deg,#cca65f,#efdaa4 38%,#e0c183 73%,#c9a158);border-block:1px solid #bf9951}
+body[data-tab="0"] section button{border-radius:0;padding:2px 0;color:#201d18;font:500 clamp(11px,3.2vw,15px) system-ui;position:relative}
+body[data-tab="0"] section button+button:before{content:'';position:absolute;left:0;top:7%;height:86%;width:1px;background:#58421c66}
+body[data-tab="0"] section svg{color:inherit;display:block;margin:0 auto 8px;stroke-width:1.28}
+body[data-tab="0"] section button:active{background:#fffae83d}
+body:has(dialog[open]){overflow:hidden}
+dialog#fiche{padding:0;border-radius:17px;width:min(94vw,480px);max-height:91dvh;overscroll-behavior:contain;scrollbar-width:none;box-shadow:0 12px 60px #03101d66}
+#fiche .hero{border-radius:0;height:clamp(190px,32svh,310px);background:linear-gradient(#0003,transparent 40%,#0001 70%,#0006),var(--img) center/cover}
+#fiche .hero button{display:grid;place-items:center;position:absolute;top:12px;right:13px;border-radius:50%;width:41px;height:41px;color:white;background:#09172888;padding:0;backdrop-filter:blur(8px)}
+#fiche .hero .back{left:13px;right:auto;font:28px Arial}
+#fiche .hero .next{bottom:12px;top:auto;border-radius:20px;width:auto;padding:0 13px;height:36px;font:13px system-ui;letter-spacing:1px}
+#fiche .copy{padding:23px 21px 26px;text-align:left}
+#fiche .place{font:600 10px/1.5 system-ui;color:#85601e;text-transform:uppercase;letter-spacing:2px}
+#fiche h2{font:clamp(31px,8.5vw,39px)/1.07 Didot,Georgia;letter-spacing:-1px;margin:9px 0 11px;text-wrap:balance;text-align:left}
+#fiche h3{font:25px Didot,Georgia;margin:20px 0 8px;padding-top:16px;border-top:1px solid #dcd1bb}
+#fiche p{font:15px/1.55 system-ui;color:#41464b;margin:12px 0 16px}
+#fiche .tags{font:italic 16px Georgia;color:#886529}
+#fiche .links{display:flex;gap:9px}
+#fiche a{margin:0;display:block;background:#112037;color:white;border:1px solid #112037;font:500 13px/1.3 system-ui;padding:13px 5px;border-radius:5px;text-decoration:none}
+#fiche .links a{flex:1}
+#fiche a.light{background:transparent;color:#132139;border-color:#b49a68}
+#fiche .infos{font:14px/1.65 system-ui;color:#404348;margin:9px 0 15px}
+#fiche small{font:13px/1.5 system-ui;color:#515151;margin:0 0 14px}
+@media(max-height:600px){body[data-tab="0"] header .official-logo{width:122px}}
+#fiche a svg{display:inline;vertical-align:middle;margin:0 0 2px 3px}
+#fiche .dismiss{display:block;color:#705320;font:14px system-ui;margin:13px auto -12px;padding:12px 20px}

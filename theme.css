@@ -1,6 +1,6 @@
 body[data-tab="0"] header .official-logo{width:clamp(148px,45vw,205px);filter:drop-shadow(0 1px 3px #0005)}
 #showcase .slide{background:linear-gradient(180deg,rgba(0,0,0,.91),rgba(12,12,12,.69) 11%,rgba(85,85,85,.34) 24%,rgba(211,211,211,.10) 34%,transparent 42%,#04101cb3 78%,#03101dda),var(--img) center/cover}
-body[data-tab="0"] section{margin:0 -15px 26px;padding:20px 4px;gap:0;grid-template-columns:1fr 1.24fr .85fr 1fr;background:linear-gradient(108deg,#cca65f,#efdaa4 38%,#e0c183 73%,#c9a158);border-block:1px solid #bf9951}
+body[data-tab="0"] section{margin:0 -15px 26px;padding:20px 4px;gap:0;grid-template-columns:1fr 1.24fr .85fr 1fr;background:#d5b36c;border-block:1px solid #bf9951}
 body[data-tab="0"] section button{border-radius:0;padding:2px 0;color:#201d18;font:500 clamp(11px,3.2vw,15px) system-ui;position:relative}
 body[data-tab="0"] section button+button:before{content:'';position:absolute;left:0;top:7%;height:86%;width:1px;background:#58421c66}
 body[data-tab="0"] section svg{color:inherit;display:block;margin:0 auto 8px;stroke-width:1.28}

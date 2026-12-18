@@ -1,5 +1,5 @@
 [build]
-  command = "mkdir -p public functions && cp *.html *.css *.png *.svg *.webp *.ttf *.webmanifest Didot-Licence.txt public/ && cp demande.mjs functions/"
+  command = "mkdir -p public functions && cp *.html *.css *.png fannie.jpg *.svg *.webp *.ttf *.webmanifest Didot-Licence.txt public/ && cp demande.mjs functions/"
   publish = "public"
 [functions]
   directory = "functions"

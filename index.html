@@ -719,14 +719,16 @@ body[data-tab="0"] h2{font:32px Didot;text-align:center;letter-spacing:-1px;marg
 <div class="eyebrow">Référencement 2027</div>
 <h2>Accueillez les pilotes<br>de passage dans votre région</h2>
 <p>Votre établissement est accessible en hélicoptère ? Présentez votre adresse aux pilotes qui préparent leur prochaine escale.</p>
-<div id="plans" role="group" aria-label="Choisir une offre">
+<a class="callFannie" href="tel:+33615541438" aria-label="Appeler Fannie Gortazar au 06 15 54 14 38">
+<img src="fannie.jpg" alt="Fannie Gortazar" width="82" height="82">
+<span><b>Fannie Gortazar</b><em>Votre contact référencement</em><strong><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 2-3 2C10 20 4 14 3 6Q3 3 5 3Z"/></svg>06 15 54 14 38</strong></span></a><div id="plans" role="group" aria-label="Choisir une offre">
 <button type="button" aria-pressed="true" onclick="choosePlan(0)"><b>Essentielle</b><strong>39,90 €</strong> HT/mois</button>
 <button type="button" aria-pressed="false" onclick="choosePlan(1)"><b>Premium</b><strong>59,90 €</strong> HT/mois</button>
 </div>
 <div id="benefits" aria-live="polite"></div>
 <div class="terms">Paiement annuel en une fois. Reconduction tacite chaque année. La demande de contact est sans engagement.</div>
 <button id="ask" aria-expanded="false" onclick="openRequest()">Demander mon référencement</button>
-<a class="phone" href="tel:+33615541438">Appeler Fannie au 06 15 54 14 38</a>
+
 <form id="request" method="post" action="/.netlify/functions/demande" hidden>
 <h3>Votre demande à Fannie</h3><div id="summary" aria-live="polite"></div><input name="formule" type="hidden"><input name="trap" hidden tabindex="-1" autocomplete="off">
 <label>Établissement<input required name="venue" autocomplete="organization" maxlength="85"></label>
@@ -735,7 +737,7 @@ body[data-tab="0"] h2{font:32px Didot;text-align:center;letter-spacing:-1px;marg
 <label>Votre e-mail<input name="email" type="email" required autocomplete="email" maxlength="150"></label><label>Téléphone de rappel<input required name="tel" type="tel" autocomplete="tel" minlength="8" maxlength="24"></label>
 <label>Accès en hélicoptère<select required name="landing"><option value="">Choisir un accès</option><option>Sur place</option><option>À proximité</option><option>À étudier avec Fannie</option></select></label>
 <label>Votre souhait<select required name="intent"><option value="">Choisir votre demande</option><option>Recevoir le contrat pour cette offre</option><option>Être rappelé avant de choisir</option></select></label>
-<small>Votre demande sera adressée à Fannie Gortazar, avec copie à contact@helicoresto.com.</small><button type="submit">Envoyer ma demande</button><div id="feedback" role="status"></div></form>
+<button type="submit">Envoyer ma demande</button><div id="feedback" role="status"></div></form>
 <div class="contact">Fannie Gortazar · <a id="emailPro" href="mailto:fannie@helicoresto.com">fannie@helicoresto.com</a><br><a target="_blank" rel="noopener" href="https://www.helicoresto.com/ajouter-votre-etablissement/">Consulter le détail des offres ↗</a></div>
 <button id="sharePro" hidden>Partager les offres</button>
 </div>
@@ -936,7 +938,7 @@ formPro.onsubmit=async e=>{
   if(!res.ok||!(await res.json()).ok)throw Error()
   formPro.reset()
   choosePlan(proIndex)
-  feedback.textContent='Merci, votre demande a été envoyée à Fannie avec copie à HelicoResto.'
+  feedback.textContent='Merci, votre demande a été envoyée à Fannie.'
  }catch{
   feedback.textContent='Envoi non confirmé. Réessayez ou contactez Fannie au 06 15 54 14 38.'
  }finally{buttons.forEach(x=>x.disabled=false);feedback.scrollIntoView({block:'nearest'})}

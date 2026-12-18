@@ -98,3 +98,18 @@ body[data-tab="0"] #pitch{display:block;width:100%;border:1px solid #cfad6a;back
 #about .updates summary{cursor:pointer;font:14px system-ui;padding:16px;color:#625744}
 #about .updates summary::marker{color:#987026}
 #about #ask{margin:12px 0 17px}
+
+#about #appInfo{border-top:1px solid #d5bd8a;padding:20px 0 0;text-align:left}
+#about #appInfo h2{text-align:center;font-size:26px;margin:0 0 18px}
+#appInfo .identity{display:flex;align-items:center;gap:14px;font:23px Didot}
+#about #appInfo img{width:58px;height:58px;border-radius:13px;margin:0}
+#appInfo small,#appInfo #status{font:13px/1.45 system-ui;color:#625744;margin:4px 0}
+#about #installHR{display:flex;align-items:center;justify-content:center;gap:10px;background:#0b192c;color:#fffaf0;margin:16px 0 0}
+#installHR:before{content:'＋';color:#ebc87f;font:20px/1 system-ui}
+#helpHR{font:14px/1.55 system-ui;background:#f1ece2;padding:16px;border-radius:5px;margin:8px 0}
+#helpHR ol{margin:8px 0 0;padding-left:20px}
+#helpHR li+li{margin-top:6px}
+#appInfo .syncBox{margin:22px 0 0;padding:17px 0 0;border-top:1px solid #ded5c5;font:13px/1.55 system-ui}
+#appInfo .syncTitle{font:600 15px system-ui}
+#about #appInfo #status{font-weight:600;color:#82581c;margin:10px 0 4px}
+#about #refresh{background:transparent;color:#0b192c;border:1px solid #b5985d}

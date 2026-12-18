@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="signature-180.png"><link rel="icon" sizes="32x32" href="signature-32.png"><meta name="apple-mobile-web-app-title" content="HelicoResto"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#faf8f3"><title>HelicoResto</title><style>/* required styles */
+<!doctype html><html lang="fr"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="helicoresto-81.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180x180.png?v=81"><link rel="icon" sizes="32x32" href="signature-32.png?v=81"><meta name="apple-mobile-web-app-title" content="HelicoResto"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#faf8f3"><title>HelicoResto</title><style>/* required styles */
 
 .leaflet-pane,
 .leaflet-tile,
@@ -710,7 +710,7 @@ body[data-tab="0"] h2{font:32px Didot;text-align:center;letter-spacing:-1px;marg
 
 
 
-</style><link rel="stylesheet" href="theme.css"><main><header><img class="official-logo" src="HelicoResto-Blanc.svg" alt="HelicoResto – Hélisurfaces gastronomiques"></header><div id="showcase" hidden aria-label="Diaporama des établissements"></div><div id="intro"><strong>Le voyage commence ici.</strong><span>Des adresses singulières, accessibles en hélicoptère.</span></div><div id=top></div><input type=search placeholder="Rechercher une adresse" aria-label="Recherche" autocomplete=off><section></section><button id="pitch" onclick="go(4)"><b>Exclusivité 2027</b>Référencer mon établissement<span>Dès 39,90 € HT/mois　→</span></button><div id=actions><button id=near></button><button id=time></button><button id=route></button></div>
+</style><link rel="stylesheet" href="theme.css"></head><body><main><header><img class="official-logo" src="HelicoResto-Blanc.svg" alt="HelicoResto – Hélisurfaces gastronomiques"></header><div id="showcase" hidden aria-label="Diaporama des établissements"></div><div id="intro"><strong>Le voyage commence ici.</strong><span>Des adresses singulières, accessibles en hélicoptère.</span></div><div id=top></div><input type=search placeholder="Rechercher une adresse" aria-label="Recherche" autocomplete=off><section></section><button id="pitch" onclick="go(4)"><b>Exclusivité 2027</b>Référencer mon établissement<span>Dès 39,90 € HT/mois　→</span></button><div id=actions><button id=near></button><button id=time></button><button id=route></button></div>
 <form id=plan hidden><datalist id=towns></datalist><label>Départ<input id=start required list=towns placeholder="Ville ou code postal"></label><div id=places><label>Destination<input id=end required list=towns placeholder="Ville ou code postal"></label><label>Écart maximal du trajet<select id=width><option value=10>10 km</option><option value=20 selected>20 km</option><option value=40>40 km</option></select></label></div><div id=flight><label>Temps de vol<select id=mins><option value=15>15 min</option><option value=30 selected>30 min</option><option value=45>45 min</option><option value=60>60 min</option></select></label><label>Vitesse (kt)<input type=number min=1 max=300 value=110 inputmode=numeric required id=speed></label></div><button class=on>Afficher les adresses</button><small>Estimation touristique en ligne droite, hors vent, relief et restrictions. Ne pas utiliser pour naviguer.</small></form>
 <div id=tools><button id=swap></button><button id=reset>Effacer ×</button></div><div id=hint>Essayez « hôtel 13 », « Figari » ou « golf Provence ».</div>
 <small id=notice></small><div id=out></div><div id="about" hidden>
@@ -737,11 +737,17 @@ body[data-tab="0"] h2{font:32px Didot;text-align:center;letter-spacing:-1px;marg
 <button type="submit">Envoyer ma demande</button><div id="feedback" role="status"></div></form>
 <div class="contact"><a id="emailPro" href="mailto:fannie@helicoresto.com">Écrire à Fannie</a><a target="_blank" rel="noopener" href="https://www.helicoresto.com/ajouter-votre-etablissement/">Détail des offres</a><button id="sharePro" hidden>Partager</button></div>
 </div>
-<details class="updates"><summary>Mise à jour du guide</summary>
+<div id="appInfo">
+<h2>À propos de l’application</h2>
+<div class="identity"><img src="signature-180.png" alt=""><div>HelicoResto<small>Version 8.2</small></div></div>
+<button id="installHR" hidden aria-controls="helpHR" aria-expanded="false">Ajouter à l’écran d’accueil</button>
+<div id="helpHR" hidden></div>
+<div class="syncBox"><div class="syncTitle">Synchronisation avec <a href="https://www.helicoresto.com/" target="_blank" rel="noopener">HelicoResto</a></div>
 <small id="status" role="status">Catalogue enregistré</small>
-<button id="refresh">Actualiser maintenant</button>
-<a class="site" href="https://www.helicoresto.com/" target="_blank" rel="noopener">www.helicoresto.com ↗</a>
-</details></div></main><nav></nav><dialog></dialog>
+<div id="lastCheck"></div><div id="lastChange"></div>
+<small>Vérification chaque minute lorsque l’application est visible.</small>
+<button id="refresh">Actualiser le guide</button></div>
+</div></div></main><nav></nav><dialog></dialog>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -891,7 +897,46 @@ $('#reset').onclick=()=>{clearAll();draw()};$('#swap').onclick=()=>go(tab===2?1:
 $('#near').onclick=()=>{mode='';plan=null;planning++;draw();let k=++request;if(me){me=null;$('#notice').textContent='';draw();return}let err=()=>{if(k===request)$('#notice').textContent='Position indisponible. Saisissez une ville ou un département.'};$('#notice').hidden=false;if(!navigator.geolocation)return err();$('#notice').hidden=false;$('#notice').textContent='Localisation en cours…';navigator.geolocation.getCurrentPosition(p=>{if(k!==request)return;me=[p.coords.latitude,p.coords.longitude];$('#notice').textContent='Distances à vol d’oiseau';if(!tab){tab=1;scrollTo(0,0)}draw()},err,{timeout:10000})}
 const base='https://www.helicoresto.com/wp-json/wp/v2/posts?per_page=100&_fields=';
 async function load(fields){let all=[];for(let i=1;i<=100;i++){let res=await fetch(base+fields+(i>1?'&page='+i:''),{cache:'no-store',signal:AbortSignal.timeout(45000)});if(!res.ok)throw Error();let a=await res.json();if(!Array.isArray(a))throw Error();all.push(...a);if(i>=Number(res.headers.get('X-WP-TotalPages')||1))return all}throw Error()}
-async function sync(force=false){if(busy)return;busy=true;$('#refresh').disabled=true;let s=$('#status');s.textContent='Vérification du catalogue…';try{let idx=await load('id,link,modified,class_list,title'),sig=JSON.stringify(idx.map(p=>[p.id,p.modified,p.link,p.class_list]));if(force||sig!==stamp){let next=parse(await load('id,title,link,class_list,content,modified,aioseo_head_json'));if(!next.length)throw Error();rows=next;stamp=sig;try{localStorage.hrData2=JSON.stringify({rows,stamp})}catch{}draw();if(D.open)detail(active)}s.textContent=rows.length+' fiches · Site vérifié le '+new Date().toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}catch(e){console.warn(e);s.textContent='Hors connexion au site · '+rows.length+' fiches enregistrées'}finally{busy=false;$('#refresh').disabled=false}}
+
+const installHR=$('#installHR'),helpHR=$('#helpHR'),standaloneHR=matchMedia('(display-mode: standalone)')
+let pendingHR=null,installedHR=false
+function installState(){
+ installHR.hidden=installedHR||standaloneHR.matches||navigator.standalone===true
+ helpHR.hidden=true
+ installHR.setAttribute('aria-expanded','false')
+}
+installState()
+standaloneHR.addEventListener?.('change',installState)
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();pendingHR=event;installedHR=false;installState()
+})
+window.addEventListener('appinstalled',()=>{installedHR=true;pendingHR=null;installState()})
+installHR.onclick=async()=>{
+ if(pendingHR){
+  const promptHR=pendingHR;pendingHR=null
+  try{await promptHR.prompt();const choice=await promptHR.userChoice
+   if(choice.outcome==='accepted'){installedHR=true;installState()}return
+  }catch{}
+ }
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ helpHR.innerHTML=ios?
+ '<b>Sur iPhone ou iPad</b><ol><li>Dans Safari, touchez <b>Partager</b>, au besoin via le menu « … ».</li><li>Choisissez <b>Sur l’écran d’accueil</b>.</li><li>Activez « Ouvrir comme app web » si proposé, puis touchez <b>Ajouter</b>.</li></ol>':
+ /Android/i.test(navigator.userAgent)?'<b>Sur Android</b><p>Dans Chrome, ouvrez le menu ⋮ et choisissez « Ajouter à l’écran d’accueil » ou « Installer l’application ». Confirmez votre choix.</p>':
+ '<b>Installer HelicoResto</b><p>Dans Chrome ou Edge, cherchez l’icône d’installation dans la barre d’adresse ou l’option d’installation dans le menu. Sur Mac, dans Safari, choisissez Fichier puis Ajouter au Dock.</p>'
+ helpHR.hidden=!helpHR.hidden
+ installHR.setAttribute('aria-expanded',!helpHR.hidden)
+ if(!helpHR.hidden)helpHR.scrollIntoView({block:'nearest'})
+}
+let hrTimes={}
+try{hrTimes=JSON.parse(localStorage.hrTimes82||'{}')||{}}catch{}
+function renderTimes(){
+ for(const [id,label] of [['lastCheck','Dernière vérification réussie'],['lastChange','Dernière synchronisation']]){
+  $('#'+id).textContent=hrTimes[id]?label+' le '+new Date(hrTimes[id]).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):''
+ }
+}
+renderTimes()
+
+async function sync(force=false){if(busy)return;busy=true;$('#refresh').disabled=true;let s=$('#status');s.textContent='Vérification du catalogue…';try{let idx=await load('id,link,modified,class_list,title'),sig=JSON.stringify(idx.map(p=>[p.id,p.modified,p.link,p.class_list]));if(!idx.length)throw Error();const refreshed=force||sig!==stamp;if(refreshed){let next=parse(await load('id,title,link,class_list,content,modified,aioseo_head_json'));if(!next.length)throw Error();rows=next;stamp=sig;try{localStorage.hrData2=JSON.stringify({rows,stamp})}catch{}draw();if(D.open)detail(active)}hrTimes.lastCheck=Date.now();if(refreshed)hrTimes.lastChange=hrTimes.lastCheck;try{localStorage.hrTimes82=JSON.stringify(hrTimes)}catch{}renderTimes();s.textContent=rows.length+' fiches · Guide à jour'}catch(e){console.warn(e);s.textContent='Hors connexion au site · '+rows.length+' fiches enregistrées'}finally{busy=false;$('#refresh').disabled=false}}
 const offers=[
  ['Essentielle','39,90','Fiche, photos illimitées, vidéo, lien vers votre site et formulaire de contact.'],
  ['Premium','59,90','Essentielle + visibilité en accueil et coups de cœur, statistiques, newsletter et assistance 24 h/24.']
@@ -947,7 +992,7 @@ if(location.hash==='#pro')tab=4
 window.addEventListener('hashchange',()=>{if(location.hash==='#pro')go(4)})
 
 $('#refresh').onclick=()=>sync(true);draw();sync();setInterval(()=>{if(!document.hidden)sync()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});window.addEventListener('online',()=>sync())
-</script></html>
+</script></body></html>
 <!--BSD 2-Clause License
 
 Copyright (c) 2010-2023, Volodymyr Agafonkin
